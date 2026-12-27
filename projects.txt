@@ -1,0 +1,13 @@
+# Проекты для радара: по одному «владелец/имя» в строке.
+NousResearch/hermes-agent
+anthropics/claude-code
+openai/codex
+ollama/ollama
+ggml-org/llama.cpp
+modelcontextprotocol/python-sdk
+modelcontextprotocol/swift-sdk
+swiftlang/swift
+ml-explore/mlx-swift
+pointfreeco/swift-composable-architecture
+astral-sh/uv
+aiogram/aiogram

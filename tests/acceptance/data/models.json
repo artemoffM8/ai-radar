@@ -1,0 +1,164 @@
+{
+ "data": [
+  {
+   "id": "moonshotai/kimi-k3.2-flash",
+   "canonical_slug": "moonshotai/kimi-k3.2-flash-20261221",
+   "name": "MoonshotAI: Kimi K3.2 Flash",
+   "created": 1798207066,
+   "context_length": 1048576,
+   "pricing": {
+    "prompt": "0.0000003",
+    "completion": "0.0000012",
+    "input_cache_read": "0.000000006"
+   }
+  },
+  {
+   "id": "tencent/hy4.1-flash",
+   "canonical_slug": "tencent/hy4.1-flash-20261224",
+   "name": "Tencent: Hy4.1 flash",
+   "created": 1798084902,
+   "context_length": 1048576,
+   "pricing": {
+    "prompt": "0.000000035",
+    "completion": "0.0000001405",
+    "input_cache_read": "0.0000000015"
+   }
+  },
+  {
+   "id": "prime-intellect/intellect-4",
+   "canonical_slug": "prime-intellect/intellect-4-20261218",
+   "name": "Prime Intellect: INTELLECT-4",
+   "created": 1797646072,
+   "context_length": 1048576,
+   "pricing": {
+    "prompt": "0.0000001",
+    "completion": "0.0000004",
+    "input_cache_read": "0.00000001"
+   }
+  },
+  {
+   "id": "prime-intellect/intellect-4:free",
+   "canonical_slug": "prime-intellect/intellect-4-20261218",
+   "name": "Prime Intellect: INTELLECT-4 (free)",
+   "created": 1797646072,
+   "context_length": 1048576,
+   "pricing": {
+    "prompt": "0",
+    "completion": "0"
+   }
+  },
+  {
+   "id": "openai/gpt-6.3-astra",
+   "canonical_slug": "openai/gpt-6.3-astra-20261211",
+   "name": "OpenAI: GPT-6.3 Astra",
+   "created": 1796996550,
+   "context_length": 1050000,
+   "pricing": {
+    "prompt": "0.000008",
+    "completion": "0.00004",
+    "web_search": "0.01",
+    "input_cache_read": "0.0000004",
+    "input_cache_write": "0.00001",
+    "overrides": [
+     {
+      "min_prompt_tokens": 272000,
+      "prompt": "0.000016",
+      "completion": "0.00006",
+      "input_cache_read": "0.0000008",
+      "input_cache_write": "0.00002"
+     }
+    ]
+   }
+  },
+  {
+   "id": "google/lyria-4",
+   "canonical_slug": "google/lyria-4-20261215",
+   "name": "Google: Lyria 4",
+   "created": 1797376078,
+   "context_length": 1048576,
+   "pricing": {
+    "prompt": "0",
+    "completion": "0",
+    "request": "0.1"
+   }
+  },
+  {
+   "id": "google/lyria-3-clip-preview",
+   "canonical_slug": "google/lyria-3-clip-preview-20260330",
+   "name": "Google: Lyria 3 Clip Preview",
+   "created": 1774907255,
+   "context_length": 1048576,
+   "pricing": {
+    "prompt": "0",
+    "completion": "0",
+    "request": "0.04"
+   }
+  },
+  {
+   "id": "~recursive/flint-latest:free",
+   "canonical_slug": "~recursive/flint-latest",
+   "name": "Recursive: Flint Latest (free)",
+   "created": 1796252847,
+   "context_length": 262144,
+   "pricing": {
+    "prompt": "0",
+    "completion": "0"
+   }
+  },
+  {
+   "id": "recursive/flint-v1.1:free",
+   "canonical_slug": "recursive/flint-v1.1-20261202",
+   "name": "Recursive: Flint 1.1 (free)",
+   "created": 1796248465,
+   "context_length": 262144,
+   "pricing": {
+    "prompt": "0",
+    "completion": "0"
+   }
+  },
+  {
+   "id": "z-ai/glm-5.3:free",
+   "canonical_slug": "z-ai/glm-5.3-20260816",
+   "name": "Z.ai: GLM 5.3 (free)",
+   "created": 1787086655,
+   "context_length": 1048576,
+   "pricing": {
+    "prompt": "0",
+    "completion": "0"
+   }
+  },
+  {
+   "id": "openrouter/free",
+   "canonical_slug": "openrouter/free",
+   "name": "Free Models Router",
+   "created": 1769917427,
+   "context_length": 200000,
+   "pricing": {
+    "prompt": "0",
+    "completion": "0"
+   }
+  },
+  {
+   "id": "openrouter/auto",
+   "canonical_slug": "openrouter/auto",
+   "name": "Auto Router",
+   "created": 1793885889,
+   "context_length": 2000000,
+   "pricing": {
+    "prompt": "-1",
+    "completion": "-1"
+   }
+  },
+  {
+   "id": "google/gemma-4-31b-it:free",
+   "canonical_slug": "google/gemma-4-31b-it-20260402",
+   "name": "Google: Gemma 4 31B (free)",
+   "created": 1775148486,
+   "context_length": 262144,
+   "pricing": {
+    "prompt": "0",
+    "completion": "0"
+   }
+  }
+ ]
+}
