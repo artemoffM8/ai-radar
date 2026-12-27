@@ -53,7 +53,7 @@ You need Python 3.12 or newer. There is nothing to install.
 python3 -m unittest discover -s tests -t .
 ```
 
-All 129 tests run offline. An in-memory stub with recorded public responses replaces GitHub, OpenRouter and Telegram.
+All 132 tests run offline. An in-memory stub with recorded public responses replaces GitHub, OpenRouter and Telegram.
 
 ## Run your own copy
 
@@ -76,7 +76,6 @@ The project list is in [projects.txt](projects.txt). Some tests check the origin
 
 - The bot answers a single owner.
 - If Telegram asks the bot to wait for more than a minute, the reply to a command is lost. Failure alerts wait and are sent later.
-- An absurd price such as `1e1000000` fails the whole update instead of one model.
 - The page, the specification and the code comments are in Russian.
 
 [Specification](docs/SPEC.md) · [MIT License](LICENSE)

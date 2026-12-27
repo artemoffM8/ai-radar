@@ -129,6 +129,39 @@ class ParseModels(unittest.TestCase):
         self.assertEqual(list(items), ['m/1'])
         self.assertEqual(items['m/1']['prompt'], '-1')
 
+    def test_absurd_price_is_a_bad_entry(self):
+        for value in ('1e1000000', '-1e1000000', '1e-1000000', '1e300'):
+            for key in ('prompt', 'completion'):
+                with self.subTest(value=value, key=key):
+                    pricing = dict({'prompt': '0.1', 'completion': '0.2'}, **{key: value})
+                    self.assertEqual(list(parse([entry(1), entry(2, pricing=pricing)])), ['m/1'])
+
+
+class AbsurdPrice(Case):
+    """Одна запредельная цена не должна срывать всё обновление."""
+
+    def test_other_data_is_still_published(self):
+        self.radar.tick(NOW)
+        before = self.w.history()
+        self.w.models = copy.deepcopy(self.w.models)
+        broken = self.w.models[0]
+        broken['pricing']['prompt'] = '1e1000000'
+        self.w.stars[UV] += 7
+        later = NOW + timedelta(hours=6)
+        self.radar.tick(later)
+        after = self.w.history()
+        self.assertEqual(self.radar.last_run.verdict, 'успешно')
+        self.assertEqual(after['updated'], iso(later))
+        self.assertEqual(after['projects'][UV]['points'][-1], [iso(later), self.w.stars[UV]])
+        self.assertEqual(set(before['models']['items']) - set(after['models']['items']), {broken['id']})
+
+    def test_absurd_price_from_old_history_does_not_break_the_page(self):
+        change = {'time': iso(NOW), 'id': 'a/b', 'name': 'M', 'old': ['0.1', '0.2'], 'new': ['1e1000000', '1e-1000000']}
+        self.w.seed(base(updated=iso(NOW - timedelta(hours=6)), models=models_block(changes=[change])))
+        self.radar.tick(NOW)
+        self.assertEqual(self.radar.last_run.verdict, 'успешно')
+        self.assertIn('100000.00→—', self.page().flat('models-prices'))
+
 
 class Merge(unittest.TestCase):
     def obs(self, **kw):

@@ -11,6 +11,7 @@ KEEP = timedelta(days=30)
 WEEK = timedelta(days=7)
 MONTH_DAY_FMT = '%d.%m.%Y'
 NBSP = '\u00a0'
+MAX_ORDER = 15           # порядок цены по модулю: 1e1000000 срывает расчёт, а 1e-1000000 даёт миллион знаков
 
 
 class HistoryError(Exception):
@@ -57,7 +58,9 @@ def dec(value):
         d = Decimal(str(value).strip())
     except InvalidOperation:
         return None
-    return d if d.is_finite() else None
+    if not d.is_finite() or (d and abs(d.adjusted()) > MAX_ORDER):
+        return None
+    return d
 
 
 def per_million(value):
